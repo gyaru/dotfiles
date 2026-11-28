@@ -1,12 +1,5 @@
 _: {
   flake.modules.nixos = {
-    stockholm-time = {time.timeZone = "Europe/Stockholm";};
-
-    english-locale = {
-      i18n.defaultLocale = "en_US.UTF-8";
-      i18n.extraLocaleSettings.LC_TIME = "en_GB.UTF-8";
-    };
-
     desktop-locale = {
       i18n = {
         defaultLocale = "en_US.UTF-8";

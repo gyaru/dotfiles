@@ -11,22 +11,6 @@
 in {
   imports = [
     inputs.agenix.nixosModules.default
-    flake.modules.nixos.nix-builder
-    flake.modules.nixos.kernel-hardening
-    flake.modules.nixos.server-hardening
-    flake.modules.nixos.amd-server-power
-    flake.modules.nixos.ssh
-    flake.modules.nixos.tailscale
-    flake.modules.nixos.adguardhome
-    flake.modules.nixos.firewall
-    flake.modules.nixos.english-locale
-    flake.modules.nixos.external-gaming
-    flake.modules.nixos.kodi-tv
-    flake.modules.nixos.nix-index
-    flake.modules.nixos.shell
-    flake.modules.nixos.slop
-    flake.modules.nixos.stockholm-time
-    flake.modules.nixos.zfs
     ./services/k3s.nix
     ./services/bunny-plus.nix
     ./services/grafana/default.nix
@@ -35,7 +19,24 @@ in {
     # ./services/wifi-ap.nix
     # ./services/router.nix
     ./services/network.nix
-    flake.modules.nixos.virtual-machines
+
+    ../../modules/nixos/nix-builder.nix
+    ../../modules/nixos/kernel-hardening.nix
+    ../../modules/nixos/server-hardening.nix
+    ../../modules/nixos/amd-server-power.nix
+    ../../modules/nixos/ssh.nix
+    ../../modules/nixos/tailscale.nix
+    ../../modules/nixos/adguardhome.nix
+    ../../modules/nixos/firewall.nix
+    ../../modules/nixos/english-locale.nix
+    ../../modules/nixos/external-gaming.nix
+    ../../modules/nixos/kodi-tv.nix
+    ../../modules/nixos/nix-index.nix
+    ../../modules/nixos/shell.nix
+    ../../modules/nixos/slop.nix
+    ../../modules/nixos/stockholm-time.nix
+    ../../modules/nixos/zfs.nix
+    ../../modules/nixos/virtual-machines.nix
   ];
 
   boot = {

@@ -1,6 +1,5 @@
 {
   config,
-  flake,
   lib,
   pkgs,
   ...
@@ -35,7 +34,7 @@
       current-context = "prometheus@k3s";
     };
 in {
-  imports = singleton flake.modules.nixos.prometheus-endpointslice;
+  imports = singleton ../../../../modules/nixos/prometheus-endpointslice.nix;
 
   services = {
     grafana = {

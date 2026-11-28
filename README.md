@@ -4,7 +4,7 @@
 
 # lis' dotfiles
 
-Personal NixOS configurations built with flake-parts and the dendritic pattern.
+personal NixOS configurations built with flake-parts.
 
 ## Hosts
 

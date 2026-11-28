@@ -15,9 +15,9 @@ in
     };
 
     modules = [
-      self.modules.nixos.nix
-      self.modules.nixos.flake-inputs
-      self.modules.nixos.ssh-client
+      ../modules/nixos/nix.nix
+      ../modules/nixos/flake-inputs.nix
+      ../modules/nixos/ssh-client.nix
       {
         networking.hostName = mkDefault hostName;
 

@@ -1,8 +1,4 @@
 _: {
-  flake.modules.nixos.shell = {
-    programs.zsh.enable = true;
-  };
-
   flake.modules.hjem.shell = {
     config,
     lib,

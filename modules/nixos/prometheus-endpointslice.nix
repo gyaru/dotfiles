@@ -1,0 +1,22 @@
+{lib, ...}: let
+  inherit (lib.lists) singleton;
+  inherit (lib.options) mkOption;
+  inherit (lib.types) enum listOf nullOr submodule;
+in {
+  options.services.prometheus.scrapeConfigs = mkOption {
+    type =
+      listOf
+      <| submodule {
+        options.kubernetes_sd_configs = mkOption {
+          type =
+            nullOr
+            <| listOf
+            <| submodule {
+              options.role = mkOption {
+                type = enum <| singleton "endpointslice";
+              };
+            };
+        };
+      };
+  };
+}
