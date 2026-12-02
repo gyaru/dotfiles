@@ -1,40 +1,32 @@
 {
-  flake,
-  inputs,
-  config,
   lib,
+  osConfig,
   ...
 }: let
   inherit (lib.meta) getExe';
   inherit (lib.modules) mkForce;
 in {
-  hjem = {
-    clobberByDefault = true;
-    extraModules = [
-      inputs.hjem-rum.hjemModules.default
-      flake.modules.hjem.workstation
-      flake.modules.hjem."battle.net"
-      flake.modules.hjem.hyprland
-      flake.modules.hjem.yubikey
-    ];
+  imports = [
+    ../../../modules/hjem/workstation.nix
+    ../../../modules/hjem/battle.net.nix
+    ../../../modules/hjem/hyprland.nix
+    ../../../modules/hjem/yubikey.nix
+  ];
 
-    users.lis = {
-      enable = true;
-      user = "lis";
-      directory = "/home/lis";
+  enable = true;
+  user = "lis";
+  directory = "/home/lis";
 
-      rum.desktops.niri.enable = mkForce false;
+  rum.desktops.niri.enable = mkForce false;
 
-      rum.programs.zsh.loginConfig =
-        mkForce
-        /*
-        zsh
-        */
-        ''
-          if [[ -z "$WAYLAND_DISPLAY" && -z "$DISPLAY" && "$TTY" == /dev/tty1 ]]; then
-            exec ${getExe' config.programs.hyprland.package "start-hyprland"}
-          fi
-        '';
-    };
-  };
+  rum.programs.zsh.loginConfig =
+    mkForce
+    /*
+    zsh
+    */
+    ''
+      if [[ -z "$WAYLAND_DISPLAY" && -z "$DISPLAY" && "$TTY" == /dev/tty1 ]]; then
+        exec ${getExe' osConfig.programs.hyprland.package "start-hyprland"}
+      fi
+    '';
 }

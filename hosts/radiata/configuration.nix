@@ -22,12 +22,20 @@
 in {
   imports = [
     inputs.lanzaboote.nixosModules.lanzaboote
-    flake.modules.nixos.amd
-    flake.modules.nixos.workstation
-    flake.modules.nixos.smb-mounts
-    flake.modules.nixos.yubikey
-    ./users/lis.nix
+    ../../modules/nixos/amd.nix
+    ../../modules/nixos/workstation.nix
+    ../../modules/nixos/smb-mounts.nix
+    ../../modules/nixos/yubikey.nix
   ];
+
+  hjem = {
+    clobberByDefault = true;
+    specialArgs = {inherit flake inputs;};
+    users.lis.imports = [
+      inputs.hjem-rum.hjemModules.default
+      ./users/lis.nix
+    ];
+  };
 
   modules.wayland = {
     enable = true;
