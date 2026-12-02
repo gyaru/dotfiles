@@ -45,6 +45,7 @@ in {
         shellcheck
         skopeo
         statix
+        pre-commit
         yq-go
       ];
 
