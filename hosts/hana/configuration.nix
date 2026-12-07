@@ -66,7 +66,6 @@ in {
 
   hardware = {
     enableRedistributableFirmware = true;
-    graphics.enable = true;
     raspberry-pi.firmware = {
       enable = true;
       path = "/boot";
@@ -113,27 +112,10 @@ in {
 
   security.sudo.wheelNeedsPassword = false;
 
-  services = {
-    cage = {
-      enable = true;
-      environment.WLR_LIBINPUT_NO_DEVICES = "1";
-      program =
-        pkgs.writeShellScript "glmark2-wayland-demo"
-        /*
-        bash
-        */
-        ''
-          ${pkgs.wlr-randr}/bin/wlr-randr --output HDMI-A-2 --mode 1920x1080@60Hz
-          exec ${pkgs.glmark2}/bin/glmark2-wayland --fullscreen --run-forever
-        '';
-      user = "lis";
-    };
-
-    pipewire = {
-      enable = true;
-      alsa.enable = true;
-      pulse.enable = true;
-    };
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    pulse.enable = true;
   };
 
   users.users.lis = {
