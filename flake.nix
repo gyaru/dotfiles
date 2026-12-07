@@ -1,7 +1,11 @@
 {
   description = "lis' nix flakes";
 
-  nixConfig.extra-experimental-features = ["pipe-operators"];
+  nixConfig = {
+    extra-experimental-features = ["pipe-operators"];
+    extra-substituters = ["https://nixos-raspberrypi.cachix.org"];
+    extra-trusted-public-keys = ["nixos-raspberrypi.cachix.org-1:4iMO9LXa8BqhU+Rpg6LQKiGa2lsNh/j2oiYLNOQ5sPI="];
+  };
 
   outputs = {self, ...}: let
     pins = import ./.tack;

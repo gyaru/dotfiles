@@ -11,6 +11,7 @@
     "nix-gaming": "github:fufexan/nix-gaming",
     "nix-index-database": "github:nix-community/nix-index-database",
     "nixos-hardware": "github:NixOS/nixos-hardware",
+    "nixos-raspberrypi": "github:nvmd/nixos-raspberrypi/main",
     "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
     "noctalia": "github:noctalia-dev/noctalia",
     "tack": "github:manic-systems/tack"
@@ -110,6 +111,15 @@
     "rev": "274a526859231d19c0de183ffb3b97857461b6c8",
     "narHash": "sha256-StunNPOxevK93m78TUXd9/29ICxojoQiyM+wOK4g+wo=",
     "lastModified": 1796139414,
+    "public": true
+  },
+  "nixos-raspberrypi": {
+    "type": "github",
+    "owner": "nvmd",
+    "repo": "nixos-raspberrypi",
+    "rev": "7920be4944456464b22fb8ce6c387a346b3047e5",
+    "narHash": "sha256-NgCYUbNgGcrTyIzNpaCVSiRR3TmCDCfx4QX02NebE9A=",
+    "lastModified": 1795132576,
     "public": true
   },
   "nixpkgs": {

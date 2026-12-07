@@ -8,10 +8,12 @@
 }: let
   inherit (lib.modules) mkDefault mkForce;
   inherit (lib.lists) singleton;
+  rpiPackages = inputs.nixos-raspberrypi.packages.${pkgs.stdenv.hostPlatform.system};
 in {
   imports = [
     inputs.agenix.nixosModules.default
     inputs.nixos-hardware.nixosModules.raspberry-pi-4
+    inputs.nixos-raspberrypi.nixosModules.trusted-nix-caches
     flake.modules.nixos.base
     flake.modules.nixos.ssh
     flake.modules.nixos.stockholm-time
@@ -23,6 +25,8 @@ in {
     owner = "root";
     group = "root";
   };
+
+  boot.kernelPackages = rpiPackages.linuxPackages_rpi4;
 
   boot.initrd.availableKernelModules = [
     "uas"
@@ -65,9 +69,12 @@ in {
   };
 
   hardware = {
+    deviceTree.enable = true;
+
     enableRedistributableFirmware = true;
     raspberry-pi.firmware = {
       enable = true;
+      package = rpiPackages.raspberrypifw;
       path = "/boot";
       uboot.enable = true;
     };
@@ -130,6 +137,8 @@ in {
     ];
     openssh.authorizedKeys.keys = flake.people.lis.sshKeys;
   };
+
+  system.boot.loader.kernelFile = "Image";
 
   system.stateVersion = "26.05";
 }

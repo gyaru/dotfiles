@@ -60,6 +60,9 @@ url = "github:NixOS/nixos-hardware"
 [inputs.nixos-hardware.follows]
 nixpkgs = "nixpkgs"
 
+[inputs.nixos-raspberrypi]
+url = "github:nvmd/nixos-raspberrypi/main"
+
 [inputs.nixpkgs]
 url = "github:nixos/nixpkgs/nixos-unstable"
 
