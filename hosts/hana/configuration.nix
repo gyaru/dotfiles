@@ -115,6 +115,8 @@ in {
     };
   };
 
+  nix.settings.trusted-users = singleton "lis";
+
   nixpkgs.hostPlatform = mkDefault "aarch64-linux";
 
   security.sudo.wheelNeedsPassword = false;
