@@ -20,7 +20,7 @@ spec:
         kind: HelmRepository
         name: tailscale
         namespace: flux-system
-      version: 1.106.5
+      version: 1.106.6
   install:
     remediation:
       retries: 3
