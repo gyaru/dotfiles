@@ -37,9 +37,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "disko",
-    "rev": "3e14a26897708a94c42a5ffdf1a5b5b20a46138f",
-    "narHash": "sha256-g3pRPnE1Tp53eoaaEpDQSryDX2CSKh25rW2f+Hz+l78=",
-    "lastModified": 1797831594,
+    "rev": "2e99380b326b8007a24c3ab27551a9de8c652e1c",
+    "narHash": "sha256-XwF3dhY89Ztg4EbR8qpMmMKSh+DkQxdv7xvbB/QtM/w=",
+    "lastModified": 1797949780,
     "public": true
   },
   "flake-parts": {
@@ -81,18 +81,18 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "084adbd0baa260d6d4f72fa9106e39b16e900736",
-    "narHash": "sha256-KGSUp3Am4E7IC7MqGr3aUAO3Vp5DDLgZoDdVwuhyumc=",
-    "lastModified": 1797880882,
+    "rev": "5e4913b73623c8c07ac9a52f55744527f7d4e636",
+    "narHash": "sha256-4WKyfu5aLJGqMKK+vbMgpmVFUO0HDix5ifz749SpQ00=",
+    "lastModified": 1798172209,
     "public": true
   },
   "nix-gaming": {
     "type": "github",
     "owner": "fufexan",
     "repo": "nix-gaming",
-    "rev": "c9c2ae12b6eb81ffb285476cfcf09bf818156aab",
-    "narHash": "sha256-2E+EFnGR/5ZfgCsfQ+aTPLJEuTn6eH6S5dcohidkNfg=",
-    "lastModified": 1797740057,
+    "rev": "9cef72bf38c0c8548e8073a1a3e9a80067b4bd37",
+    "narHash": "sha256-g3ackPKh1mr9ImFma5Z4j2g69xRijgNKUSVYC0feCOE=",
+    "lastModified": 1798090470,
     "public": true
   },
   "nix-index-database": {
@@ -108,36 +108,36 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixos-hardware",
-    "rev": "30df15cf202a5afb53eb10139ae6b8dc7ab2c920",
-    "narHash": "sha256-9IrIkP24q8lL2Qz/8d5hYRzlhDS9XdkPXGpvbwTc368=",
-    "lastModified": 1797081500,
+    "rev": "59f3954e7d118fec6b5e002821e36bbf5d246bab",
+    "narHash": "sha256-t14xMSez8GbHLJc1ZN+X1s1xQcZmaor+Tbjhg5WeeJ0=",
+    "lastModified": 1798198005,
     "public": true
   },
   "nixos-raspberrypi": {
     "type": "github",
     "owner": "nvmd",
     "repo": "nixos-raspberrypi",
-    "rev": "3b89730ac5a2db89858efe45952c3fe4ca8e7b8b",
-    "narHash": "sha256-o/mcUmlngbDfCmhOm1Qhxoocd7H3AAggQbajekk/dHY=",
-    "lastModified": 1797282573,
+    "rev": "3fb47b85760c32b4aec66fe5e040bb7d14f1427a",
+    "narHash": "sha256-zXZnmJOlhp/zFsSjMgkwkQUli3W2AgwF5TduGfbfWTA=",
+    "lastModified": 1797910210,
     "public": true
   },
   "nixpkgs": {
     "type": "github",
     "owner": "nixos",
     "repo": "nixpkgs",
-    "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-    "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
-    "lastModified": 1797460341,
+    "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
+    "narHash": "sha256-2rvXFYkA23euPm2t5DRYd3QPDFRqZ29gRciOCJCUpuU=",
+    "lastModified": 1798133650,
     "public": true
   },
   "noctalia": {
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "noctalia",
-    "rev": "454e206ebf0303e69e9ad491cd95cf00dbd01055",
-    "narHash": "sha256-tZXP8XZSMiMuZqwcfOG624w2TnzwPvjw+XQy3TlAx2c=",
-    "lastModified": 1797880384,
+    "rev": "4990542c2812b4edc6da6148cc95446eeb444096",
+    "narHash": "sha256-DGA/a9jHyTB1qAedgil4eMT6clkTAQgRlUFwGGxNM2g=",
+    "lastModified": 1798072407,
     "public": true
   },
   "tack": {
