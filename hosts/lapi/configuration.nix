@@ -8,6 +8,19 @@
 }: let
   inherit (lib.modules) mkDefault;
   inherit (lib.lists) singleton;
+  tailscaleAddress = "100.88.168.16";
+  waitForTailscale = lib.mkBefore ''
+    for attempt in {1..30}; do
+      if ${pkgs.iproute2}/bin/ip -4 -o addr show dev ${lib.escapeShellArg config.services.tailscale.interfaceName} to ${tailscaleAddress}/32 2>/dev/null | ${pkgs.gnugrep}/bin/grep -q .; then
+        break
+      fi
+      if (( attempt == 30 )); then
+        echo "Timed out waiting for Tailscale address ${tailscaleAddress}" >&2
+        exit 1
+      fi
+      sleep 1
+    done
+  '';
 in {
   imports = [
     inputs.agenix.nixosModules.default
@@ -222,9 +235,16 @@ in {
     tmux
   ];
 
+  systemd.services.adguardhome.preStart = waitForTailscale;
+  systemd.services.slop = {
+    wants = singleton "tailscaled.service";
+    after = singleton "tailscaled.service";
+    preStart = waitForTailscale;
+  };
+
   modules.slop.server = {
     enable = true;
-    host = "100.88.168.16";
+    host = tailscaleAddress;
     openFirewall = true;
     interfaces = singleton config.services.tailscale.interfaceName;
   };
