@@ -17,6 +17,14 @@ table inet lapi_network {
         counter drop
     }
 
+    chain tailnet_to_host {
+        ct state invalid counter drop
+        ct direction reply ct state established,related counter accept
+        tcp dport { 22, 53, 139, 443, 445, 3001, 3773 } counter accept
+        udp dport 53 counter accept
+        counter drop
+    }
+
     chain client_ingress {
         type filter hook prerouting priority -190; policy accept;
         iifname { "enp5s0", "virbr0" } ip saddr 127.0.0.0/8 counter drop
@@ -29,6 +37,7 @@ table inet lapi_network {
     chain client_input {
         type filter hook input priority 10; policy accept;
         iifname { "enp5s0", "virbr0" } jump client_to_host
+        iifname "tailscale0" jump tailnet_to_host
     }
 
     chain forward {

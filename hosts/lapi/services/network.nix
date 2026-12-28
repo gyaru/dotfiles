@@ -116,6 +116,15 @@ in {
       message = "LAN may expose only SSH, SMB, DNS, Kodi and encrypted Tailscale transport.";
     }
     {
+      assertion =
+        sort (a: b: a < b) config.networking.firewall.interfaces.tailscale0.allowedTCPPorts
+        == [22 53 139 445 3001 3773]
+        && config.networking.firewall.interfaces.tailscale0.allowedUDPPorts == [53]
+        && config.networking.firewall.interfaces.tailscale0.allowedTCPPortRanges == []
+        && config.networking.firewall.interfaces.tailscale0.allowedUDPPortRanges == [];
+      message = "Keep the tailnet packet guard in sync with the configured host services.";
+    }
+    {
       assertion = !config.networking.nat.enable && !config.services.dnsmasq.enable && !config.services.hostapd.enable;
       message = "Lapi must use the upstream router instead of providing LAN routing, DHCP or Wi-Fi.";
     }
