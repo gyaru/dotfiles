@@ -29,8 +29,8 @@ def main():
         "services.webserverauthentication": "true",
         "services.webserverusername": "kodi",
         "services.webserverpassword": password,
-        "services.esenabled": "true",
-        "services.esallinterfaces": "true",
+        "services.esenabled": "false",
+        "services.esallinterfaces": "false",
         "services.zeroconf": "false",
     }
 
